@@ -47,19 +47,19 @@ export function getPlatformLabel(platform: Platform): string {
 export function getStatusBadgeClass(status: PatchStatus): string {
   switch (status) {
     case 'Tamamlandı':
-      return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+      return 'bg-[#111827]/90 text-emerald-400 border-[#2A3548]';
     case 'Güncelleniyor':
-      return 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+      return 'bg-[#111827]/90 text-amber-300 border-[#2A3548]';
     case 'Beta':
-      return 'bg-sky-500/15 text-sky-300 border-sky-500/35';
+      return 'bg-[#111827]/90 text-slate-200 border-[#2A3548]';
   }
 }
 
 export function getTranslationTypeBadgeClass(type: TranslationType): string {
   switch (type) {
     case 'El Çevirisi':
-      return 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35';
+      return 'bg-[#111622] text-slate-300 border-[#263145]';
     case 'AI + Düzenleme':
-      return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35';
+      return 'bg-[#111622] text-slate-300 border-[#263145]';
   }
 }

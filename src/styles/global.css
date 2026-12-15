@@ -18,7 +18,7 @@
 @layer base {
   html {
     background-color: #0B0E14;
-    color: #F1F5F9;
+    color: #E2E8F0;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     color-scheme: dark;
@@ -27,10 +27,6 @@
   body {
     min-height: 100vh;
     background-color: #0B0E14;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.12), transparent 60%),
-      radial-gradient(ellipse 50% 35% at 85% 5%, rgba(56, 189, 248, 0.07), transparent 55%);
-    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -48,30 +44,29 @@
 .card-surface {
   background-color: #151B28;
   border: 1px solid #232C3D;
-  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .card-surface-hover:hover {
-  border-color: rgba(16, 185, 129, 0.45);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(16, 185, 129, 0.15);
-  transform: translateY(-2px);
+  border-color: #384660;
+  background-color: #182030;
 }
 
 .filter-chip {
   background-color: #151B28;
   border: 1px solid #232C3D;
   color: #CBD5E1;
-  transition: all 150ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .filter-chip:hover {
-  border-color: #3B4C6B;
+  border-color: #384660;
   color: #F8FAFC;
   background-color: #1B2335;
 }
 
 .filter-chip[aria-pressed="true"] {
-  background-color: rgba(16, 185, 129, 0.16);
-  border-color: rgba(16, 185, 129, 0.6);
-  color: #6EE7B7;
+  background-color: #1E293B;
+  border-color: #64748B;
+  color: #FFFFFF;
 }

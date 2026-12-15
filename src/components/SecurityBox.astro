@@ -11,95 +11,70 @@ const zipFileName = patch.downloadUrl.split('/').pop() || `${patch.slug}-tr.zip`
 const psVerifyCommand = `Get-FileHash -Algorithm SHA256 ".\\${zipFileName}"`;
 ---
 
-<section class="card-surface rounded-2xl p-6" aria-labelledby="security-heading">
+<section class="card-surface rounded-xl p-5 sm:p-6" aria-labelledby="security-heading">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5">
-      <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-400">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 2L20 5.5V11.5C20 16.8 16.6 20.8 12 22C7.4 20.8 4 16.8 4 11.5V5.5L12 2Z" stroke-linejoin="round" />
-          <path d="M9 12.2L11 14.2L15.5 9.7" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </span>
-      <div>
-        <h2 id="security-heading" class="font-display text-lg font-bold text-white">
-          Güvenlik & Şeffaflık Kutusu
-        </h2>
-        <p class="text-xs text-slate-400">Dosyayı çalıştırmadan önce bütünlüğünü kendiniz doğrulayın.</p>
-      </div>
-    </div>
+    <h2 id="security-heading" class="font-display text-base font-semibold text-white">
+      Güvenlik & Doğrulama
+    </h2>
 
     <a
       href={patch.virusTotalUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex items-center gap-2 rounded-xl border border-sky-500/35 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 transition hover:border-sky-400/60 hover:bg-sky-500/20"
+      class="inline-flex items-center gap-1.5 rounded-lg border border-[#2C374D] bg-[#0F141F] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-400 hover:text-white"
     >
-      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-      </svg>
-      VirusTotal Tarama Raporu ↗
+      VirusTotal Raporu ↗
     </a>
   </div>
 
   {hasPlaceholder && (
-    <div class="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-200">
-      <strong class="font-semibold text-amber-300">Örnek / Taslak Kayıt:</strong> Bu başlangıç yamasındaki
-      indirme bağlantısı ve SHA-256 alanı yayın öncesi yer tutucudur. Gerçek <code class="rounded bg-black/30 px-1 py-0.5">.zip</code> dosyasını
-      GitHub Releases'e yükledikten sonra <code class="rounded bg-black/30 px-1 py-0.5">npm run new-patch -- --zip dosya.zip</code> ile
-      SHA-256 ve boyutu otomatik doldurabilirsiniz.
-    </div>
+    <p class="mt-3 rounded-lg border border-[#2C374D] bg-[#0F141F] px-3.5 py-2.5 text-xs leading-relaxed text-slate-400">
+      <strong class="text-slate-200">Not:</strong> Bu örnek kayıttaki indirme bağlantısı ve SHA-256 alanı
+      taslaktır. Gerçek <code class="text-slate-200">.zip</code> dosyası eklendiğinde
+      <code class="text-slate-200">npm run new-patch -- --zip dosya.zip</code> ile otomatik doldurulabilir.
+    </p>
   )}
 
-  <!-- SHA-256 Block -->
-  <div class="mt-5 rounded-xl border border-[#232C3D] bg-[#0C1018] p-4">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
-        SHA-256 Doğrulama Kodu
-      </span>
+  <!-- SHA-256 -->
+  <div class="mt-4">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-mono text-xs text-slate-400">SHA-256</span>
       <button
         type="button"
-        class="copy-btn inline-flex items-center gap-1.5 rounded-lg border border-[#2C374D] bg-[#151B28] px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:border-emerald-500/50 hover:text-emerald-300"
+        class="copy-btn rounded-md border border-[#2C374D] bg-[#0F141F] px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-400 hover:text-white"
         data-copy={patch.sha256}
         data-copied-label="Kopyalandı ✓"
       >
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2" />
-          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-        </svg>
-        <span class="copy-label">SHA-256 Kopyala</span>
+        <span class="copy-label">Kopyala</span>
       </button>
     </div>
-    <code class="mt-2 block break-all rounded-lg bg-[#090C12] px-3 py-2.5 text-xs text-emerald-300">
+    <code class="mt-1.5 block break-all rounded-lg border border-[#232C3D] bg-[#0B0E14] px-3 py-2 text-xs text-slate-300">
       {patch.sha256}
     </code>
+  </div>
 
-    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#1D2536] pt-3">
-      <span class="text-xs text-slate-400">
-        Windows PowerShell ile hızlı doğrula:
-        <code class="ml-1 rounded bg-[#151B28] px-1.5 py-0.5 text-[11px] text-slate-200">{psVerifyCommand}</code>
-      </span>
+  <details class="mt-3 text-xs text-slate-400">
+    <summary class="cursor-pointer select-none font-medium text-slate-400 transition hover:text-slate-200">
+      PowerShell ile nasıl doğrularım?
+    </summary>
+    <div class="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#232C3D] bg-[#0B0E14] px-3 py-2">
+      <code class="overflow-x-auto text-[11px] text-slate-300">{psVerifyCommand}</code>
       <button
         type="button"
-        class="copy-btn text-xs font-medium text-sky-400 transition hover:text-sky-300"
+        class="copy-btn text-xs font-medium text-slate-300 underline underline-offset-2 hover:text-white"
         data-copy={psVerifyCommand}
-        data-copied-label="Komut Kopyalandı ✓"
+        data-copied-label="Kopyalandı ✓"
       >
         <span class="copy-label">Komutu Kopyala</span>
       </button>
     </div>
-  </div>
+  </details>
 
-  <!-- Guarantee notice -->
-  <div class="mt-4 flex items-start gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-xs leading-relaxed text-slate-300">
-    <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-    <p>
-      Bu arşiv <strong>yalnızca yerelleştirme / dil dosyalarını</strong> içerir. Çalıştırılabilir
-      üçüncü parti kurulum aracı, reklam yazılımı, kısaltma bağlantısı veya oyun kopyası barındırmaz.
-      <a href="/hakkinda#sha256" class="ml-1 font-medium text-emerald-400 underline decoration-emerald-500/40 underline-offset-2 hover:text-emerald-300">
-        SHA-256 nasıl doğrulanır?
-      </a>
-    </p>
-  </div>
+  <p class="mt-4 border-t border-[#232C3D] pt-3.5 text-xs leading-relaxed text-slate-400">
+    Bu arşiv yalnızca dil ve yerelleştirme dosyalarını içerir; oyun dosyası veya çalıştırılabilir
+    kurulum aracı barındırmaz.
+    <a href="/hakkinda#sha256" class="ml-1 text-slate-300 underline underline-offset-2 hover:text-white">
+      Detaylı bilgi
+    </a>
+  </p>
 </section>
