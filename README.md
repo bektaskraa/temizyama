@@ -135,6 +135,15 @@ jobs:
 
 ---
 
+## 🤖 Antigravity Skill'leri (Standart Yama Ekleme & Otomatik Kurulum)
+
+Bu repo, Antigravity ajanları tarafından otomatik keşfedilen iki yerleşik workspace skill'i içerir:
+
+- **[`temizyama-yama-ekle`](.agents/skills/temizyama-yama-ekle/SKILL.md):** Yeni yama eklerken AI-kurulabilir `.zip` yapısını, `SHA-256` hesaplamasını, 16:9 kapak görselini, `installPaths` / `installSteps` standardını ve Zod + build doğrulamasını uygular.
+- **[`temizyama-yama-kur`](.agents/skills/temizyama-yama-kur/SKILL.md):** Herhangi bir oyuncu kendi Antigravity'sine *"TemizYama'dan Cities: Skylines II Türkçe yamasını kur"* dediğinde yama JSON'unu okuyup `.zip` dosyasını indirir, `SHA-256` ve arşiv güvenliğini doğrular, üzerine yazılacak dosyaları yedekler ve oyunu otomatik Türkçeleştirir.
+
+---
+
 ## 📁 Proje Yapısı
 
 ```text

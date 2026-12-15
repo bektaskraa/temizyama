@@ -1,0 +1,52 @@
+{
+  "slug": "manor-lords",
+  "title": "Manor Lords",
+  "description": "Manor Lords için arayüz, yapılar, kaynak açıklamaları, öğretici metinler ve harita bildirimlerini kapsayan doğrudan indirilebilir Türkçe yama.",
+  "coverImage": "/images/patches/manor-lords.jpg",
+  "genres": ["Strateji", "Simülasyon"],
+  "platforms": ["Steam", "GOG", "GamePass"],
+  "patchVersion": "v1.0.0",
+  "gameVersion": "0.8.024+",
+  "status": "Tamamlandı",
+  "completionPercent": 100,
+  "fileSizeMb": 2.45,
+  "downloadUrl": "https://github.com/bektaskraa/temizyama/releases/download/manor-lords-v1.0.0/Manor-Lords-TR-v1.0.0.zip",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "virusTotalUrl": "https://www.virustotal.com/gui/file/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "translators": [
+    {
+      "name": "TemizYama Topluluğu",
+      "role": "Çeviri & Kalite Kontrol",
+      "url": "https://github.com/bektaskraa/temizyama"
+    }
+  ],
+  "installPaths": [
+    {
+      "platform": "Steam",
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Manor Lords\\ManorLords\\Content\\Paks\\~mods"
+    },
+    {
+      "platform": "GOG",
+      "path": "C:\\GOG Games\\Manor Lords\\ManorLords\\Content\\Paks\\~mods"
+    },
+    {
+      "platform": "GamePass",
+      "path": "C:\\XboxGames\\Manor Lords\\Content\\ManorLords\\Content\\Paks\\~mods"
+    }
+  ],
+  "installSteps": [
+    "Oyunun kapalı olduğundan emin olun ve indirdiğiniz `.zip` arşivini klasöre çıkarın.",
+    "Arşiv içindeki `ManorLords_TR_P.pak` dosyasını platformunuza uygun `~mods` klasörüne kopyalayın (`~mods` klasörü yoksa oluşturun).",
+    "Oyunu başlatın ve ayarlardan dilin **Türkçe** olarak aktif olduğunu doğrulayın."
+  ],
+  "changelog": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-15",
+      "notes": [
+        "0.8.024 sürümü için tüm arayüz ve oyun içi metinler eksiksiz Türkçeye çevrildi."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-15"
+}
