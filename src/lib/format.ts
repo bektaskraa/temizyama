@@ -1,4 +1,4 @@
-import type { PatchStatus, Platform, TranslationType } from '../schemas/patch';
+import type { PatchStatus, Platform } from '../schemas/patch';
 
 const TURKISH_MONTHS = [
   'Ocak',
@@ -52,14 +52,5 @@ export function getStatusBadgeClass(status: PatchStatus): string {
       return 'bg-[#111827]/90 text-amber-300 border-[#2A3548]';
     case 'Beta':
       return 'bg-[#111827]/90 text-slate-200 border-[#2A3548]';
-  }
-}
-
-export function getTranslationTypeBadgeClass(type: TranslationType): string {
-  switch (type) {
-    case 'El Çevirisi':
-      return 'bg-[#111622] text-slate-300 border-[#263145]';
-    case 'AI + Düzenleme':
-      return 'bg-[#111622] text-slate-300 border-[#263145]';
   }
 }

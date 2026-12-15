@@ -1,13 +1,12 @@
 {
   "slug": "tropico-5",
   "title": "Tropico 5",
-  "description": "Tropico 5 ana oyun, senaryo görevleri, fermanlar, anayasa seçenekleri ve Waterborne / Espionage DLC içeriklerini kapsayan eksiksiz el çevirisi Türkçe yama.",
+  "description": "Tropico 5 ana oyun, senaryo görevleri, fermanlar, anayasa seçenekleri ve Waterborne / Espionage DLC içeriklerini kapsayan eksiksiz Türkçe yama.",
   "coverImage": "/images/patches/tropico-5.jpg",
   "genres": ["Strateji", "Simülasyon"],
   "platforms": ["Steam", "Epic", "GOG"],
   "patchVersion": "v2.1.0",
   "gameVersion": "1.10 (Complete Collection)",
-  "translationType": "El Çevirisi",
   "status": "Tamamlandı",
   "completionPercent": 100,
   "fileSizeMb": 3.2,
@@ -17,7 +16,7 @@
   "translators": [
     {
       "name": "TemizYama Topluluğu",
-      "role": "El Çevirisi & Kalite Kontrol",
+      "role": "Çeviri & Kalite Kontrol",
       "url": "https://github.com/bektaskraa/temizyama"
     }
   ],
@@ -55,7 +54,7 @@
       "version": "v2.0.0",
       "date": "2026-08-15",
       "notes": [
-        "Ana hikaye ve 15 senaryo görevinin tamamı sıfırdan gözden geçirilerek el çevirisi tamamlandı."
+        "Ana hikaye ve 15 senaryo görevinin tamamı sıfırdan gözden geçirilerek çevirisi tamamlandı."
       ]
     }
   ],

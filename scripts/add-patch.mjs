@@ -6,7 +6,6 @@ import { stdin as input, stdout as output } from 'node:process';
 import { buildPatchTemplate, computeFileMeta, slugifyTurkish } from './lib/hash-file.mjs';
 
 const VALID_PLATFORMS = ['Steam', 'Epic', 'GOG', 'GamePass'];
-const VALID_TYPES = ['El Çevirisi', 'AI + Düzenleme'];
 const VALID_STATUSES = ['Tamamlandı', 'Beta', 'Güncelleniyor'];
 
 function parseArgs(argv) {
@@ -102,15 +101,6 @@ async function main() {
     const patchVersion = args.patchVersion || (await ask(rl, 'Yama Sürümü', 'v1.0.0'));
     const gameVersion = args.gameVersion || (await ask(rl, 'Uyumlu Oyun Sürümü', '1.0.0'));
 
-    const translationTypeInput = await ask(
-      rl,
-      `Çeviri Türü (${VALID_TYPES.join(' | ')})`,
-      'El Çevirisi'
-    );
-    const translationType = VALID_TYPES.includes(translationTypeInput)
-      ? translationTypeInput
-      : 'El Çevirisi';
-
     const statusInput = await ask(
       rl,
       `Durum (${VALID_STATUSES.join(' | ')})`,
@@ -136,7 +126,6 @@ async function main() {
       platforms: platforms.length > 0 ? platforms : ['Steam'],
       patchVersion,
       gameVersion,
-      translationType,
       status,
       completionPercent,
       translatorName,

@@ -49,7 +49,7 @@ export const PatchSchema = z.object({
   platforms: z.array(PlatformSchema).min(1, 'En az bir platform belirtilmelidir'),
   patchVersion: z.string().min(1, 'Yama sürümü zorunludur'),
   gameVersion: z.string().min(1, 'Uyumlu oyun sürümü zorunludur'),
-  translationType: TranslationTypeSchema,
+  translationType: TranslationTypeSchema.optional(),
   status: PatchStatusSchema,
   completionPercent: z.number().int().min(0).max(100),
   fileSizeMb: z.number().positive('Dosya boyutu 0\'dan büyük olmalıdır'),

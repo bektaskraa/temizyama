@@ -110,7 +110,6 @@ export function buildPatchTemplate(options) {
     platforms,
     patchVersion,
     gameVersion: options.gameVersion || '1.0.0',
-    translationType: options.translationType || 'El Çevirisi',
     status: options.status || 'Tamamlandı',
     completionPercent: Number.isInteger(options.completionPercent)
       ? options.completionPercent

@@ -5,7 +5,7 @@ import PatchCard from '../components/PatchCard.astro';
 import { SITE_CONFIG } from '../config/site';
 import { formatTurkishDate, getPlatformLabel } from '../lib/format';
 import { normalizeTurkish, sortPatchesByDate } from '../lib/search';
-import { PATCH_STATUSES, PLATFORMS, TRANSLATION_TYPES } from '../schemas/patch';
+import { PATCH_STATUSES, PLATFORMS } from '../schemas/patch';
 
 const entries = await getCollection('patches');
 const patches = sortPatchesByDate(entries.map((entry) => entry.data));
@@ -161,40 +161,21 @@ const jsonLd = {
           </div>
         </div>
 
-        <!-- Status + Translation Type -->
-        <div class="grid gap-3.5 lg:grid-cols-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="w-24 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-400">Durum</span>
-            <div class="flex flex-wrap gap-1.5">
-              {PATCH_STATUSES.map((status) => (
-                <button
-                  type="button"
-                  class="filter-chip rounded-lg px-3 py-1.5 text-xs font-medium"
-                  data-filter-group="status"
-                  data-filter-value={status}
-                  aria-pressed="false"
-                >
-                  {status}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="w-24 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-400">Çeviri</span>
-            <div class="flex flex-wrap gap-1.5">
-              {TRANSLATION_TYPES.map((type) => (
-                <button
-                  type="button"
-                  class="filter-chip rounded-lg px-3 py-1.5 text-xs font-medium"
-                  data-filter-group="translationType"
-                  data-filter-value={type}
-                  aria-pressed="false"
-                >
-                  {type}
-                </button>
-              ))}
-            </div>
+        <!-- Status Chips -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="w-24 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-400">Durum</span>
+          <div class="flex flex-wrap gap-1.5">
+            {PATCH_STATUSES.map((status) => (
+              <button
+                type="button"
+                class="filter-chip rounded-lg px-3 py-1.5 text-xs font-medium"
+                data-filter-group="status"
+                data-filter-value={status}
+                aria-pressed="false"
+              >
+                {status}
+              </button>
+            ))}
           </div>
         </div>
       </div>
@@ -258,13 +239,11 @@ const jsonLd = {
     genre: string | null;
     platform: string | null;
     status: string | null;
-    translationType: string | null;
   } = {
     query: '',
     genre: null,
     platform: null,
     status: null,
-    translationType: null,
   };
 
   function applyFilters() {
@@ -277,15 +256,13 @@ const jsonLd = {
       const genres = (card.dataset.genres ?? '').split('|').filter(Boolean);
       const platforms = (card.dataset.platforms ?? '').split('|').filter(Boolean);
       const status = card.dataset.status ?? '';
-      const translationType = card.dataset.translationType ?? '';
 
       const matchesQuery = tokens.every((t) => haystack.includes(t));
       const matchesGenre = !state.genre || genres.includes(state.genre);
       const matchesPlatform = !state.platform || platforms.includes(state.platform);
       const matchesStatus = !state.status || status === state.status;
-      const matchesType = !state.translationType || translationType === state.translationType;
 
-      const visible = matchesQuery && matchesGenre && matchesPlatform && matchesStatus && matchesType;
+      const visible = matchesQuery && matchesGenre && matchesPlatform && matchesStatus;
       card.classList.toggle('hidden', !visible);
       if (visible) visibleCount += 1;
     }
@@ -295,7 +272,7 @@ const jsonLd = {
     }
 
     const hasActiveFilter = Boolean(
-      state.query.trim() || state.genre || state.platform || state.status || state.translationType
+      state.query.trim() || state.genre || state.platform || state.status
     );
 
     clearSearchBtn?.classList.toggle('hidden', !state.query.trim());
@@ -308,7 +285,6 @@ const jsonLd = {
     state.genre = null;
     state.platform = null;
     state.status = null;
-    state.translationType = null;
     if (searchInput) searchInput.value = '';
     for (const btn of chipButtons) {
       btn.setAttribute('aria-pressed', 'false');
@@ -335,7 +311,7 @@ const jsonLd = {
 
   for (const btn of chipButtons) {
     btn.addEventListener('click', () => {
-      const group = btn.dataset.filterGroup as 'genre' | 'platform' | 'status' | 'translationType' | undefined;
+      const group = btn.dataset.filterGroup as 'genre' | 'platform' | 'status' | undefined;
       const value = btn.dataset.filterValue ?? null;
       if (!group || !value) return;
 

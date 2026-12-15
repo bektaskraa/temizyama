@@ -6,7 +6,7 @@ Oyuncular için **%100 ücretsiz**, **reklamsız**, **kısaltma linki (`tr.link`
 
 - **Sıfır Maliyetli Mimari (Zero-Cost Stack):** Astro 5 Statik Çıktı (`output: 'static'`) + TypeScript + Tailwind CSS v4. Veritabanı veya sunucu bakımı yok.
 - **Dosya Tabanlı İçerik Yönetimi:** Her yama `content/patches/<slug>.json` dosyasında tutulur ve derleme anında **Zod** ile doğrulanır.
-- **Anlık Türkçe Karakter Duyarsız Arama:** `ı/i/İ/I`, `ğ/g`, `ş/s`, `ö/o`, `ü/u`, `ç/c` otomatik normalize edilir; Tür, Platform, Durum ve Çeviri Türü filtreleriyle sıfır gecikmeli çalışır.
+- **Anlık Türkçe Karakter Duyarsız Arama:** `ı/i/İ/I`, `ğ/g`, `ş/s`, `ö/o`, `ü/u`, `ç/c` otomatik normalize edilir; Tür, Platform ve Durum filtreleriyle sıfır gecikmeli çalışır.
 - **Güvenlik & Şeffaflık:** Her yama sayfasında tek tıkla kopyalanabilir `SHA-256` kodu, Windows PowerShell `Get-FileHash` komutu, VirusTotal tarama bağlantısı ve kopyalanabilir kurulum dizinleri yer alır.
 - **Otomatik SHA-256 CLI Aracı:** `npm run new-patch -- --zip yama.zip` komutu dosya boyutunu ve SHA-256 özetini otomatik hesaplayıp şemaya uygun yeni JSON üretir.
 - **SEO & Performans:** Dinamik `<title>`, OpenGraph, Twitter Card, JSON-LD (`WebSite` & `SoftwareApplication`), otomatik `sitemap-index.xml` ve `robots.txt`.

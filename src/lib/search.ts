@@ -56,7 +56,7 @@ export function matchesSearchQuery(patch: Patch, query: string): boolean {
       patch.description,
       ...patch.genres,
       ...patch.platforms,
-      patch.translationType,
+      patch.translationType ?? '',
       patch.status,
       ...patch.translators.map((t) => t.name),
     ].join(' ')

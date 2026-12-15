@@ -5,7 +5,6 @@ import {
   formatFileSize,
   getPlatformLabel,
   getStatusBadgeClass,
-  getTranslationTypeBadgeClass,
 } from '../lib/format';
 
 interface Props {
@@ -21,7 +20,6 @@ const searchHaystack = normalizeTurkish(
     patch.description,
     ...patch.genres,
     ...patch.platforms,
-    patch.translationType,
     patch.status,
     ...patch.translators.map((t) => t.name),
   ].join(' ')
@@ -37,7 +35,6 @@ const platformsAttr = patch.platforms.join('|');
   data-genres={normalizedGenres}
   data-platforms={platformsAttr}
   data-status={patch.status}
-  data-translation-type={patch.translationType}
 >
   <a href={`/yama/${patch.slug}`} class="flex flex-1 flex-col focus:outline-none">
     <!-- 16:9 Cover -->
@@ -110,15 +107,10 @@ const platformsAttr = patch.platforms.join('|');
 
       <!-- Footer Meta -->
       <div class="mt-auto flex items-center justify-between border-t border-[#232C3D] pt-3.5 mt-4 text-xs">
-        <span class:list={['rounded-md border px-2 py-0.5 font-medium', getTranslationTypeBadgeClass(patch.translationType)]}>
-          {patch.translationType}
+        <span class="font-mono text-slate-400">{formatFileSize(patch.fileSizeMb)}</span>
+        <span class="font-medium text-slate-200 transition group-hover:text-white">
+          İncele →
         </span>
-        <div class="flex items-center gap-2 text-slate-400">
-          <span class="font-mono">{formatFileSize(patch.fileSizeMb)}</span>
-          <span class="font-medium text-slate-200 transition group-hover:text-white">
-            İncele →
-          </span>
-        </div>
       </div>
     </div>
   </a>
