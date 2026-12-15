@@ -1,0 +1,60 @@
+---
+import { SITE_CONFIG, getGitHubRepoUrl } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-[#232C3D] bg-[#080B10]">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-white">{SITE_CONFIG.name}</span>
+          <span class="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
+            %100 ÜCRETSİZ
+          </span>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Oyuncular için reklamsız, kısaltma linksiz ve sahte indirme butonu içermeyen açık,
+          şeffaf Türkçe oyun yaması arşivi.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Bağlantılar</h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-300">
+          <li><a href="/" class="transition hover:text-emerald-400">Tüm Türkçe Yamalar</a></li>
+          <li><a href="/yama-iste" class="transition hover:text-emerald-400">Yama İste & Katkı Sağla</a></li>
+          <li><a href="/hakkinda" class="transition hover:text-emerald-400">Güvenlik & Kurulum SSS</a></li>
+          <li><a href="/hakkinda#yasal" class="transition hover:text-emerald-400">DMCA & Telif Politikası</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Şeffaflık & İletişim</h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-300">
+          <li>
+            <a href={getGitHubRepoUrl()} target="_blank" rel="noopener noreferrer" class="transition hover:text-emerald-400">
+              Açık Kaynak GitHub Deposu ↗
+            </a>
+          </li>
+          <li>
+            <a href={`${getGitHubRepoUrl()}/issues`} target="_blank" rel="noopener noreferrer" class="transition hover:text-emerald-400">
+              Sorun Bildir / Güncelleme İste ↗
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE_CONFIG.contactEmail}`} class="font-mono text-xs text-slate-400 transition hover:text-emerald-400">
+              {SITE_CONFIG.contactEmail}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#232C3D]/70 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+      <p>© {year} {SITE_CONFIG.name}. Yalnızca yerelleştirme dosyaları paylaşılır; oyun dosyası veya crack barındırılmaz.</p>
+      <p class="font-mono text-slate-500">Sıfır Reklam · Sıfır İzleyici · Doğrudan İndirme</p>
+    </div>
+  </div>
+</footer>

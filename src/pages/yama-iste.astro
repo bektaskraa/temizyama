@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, buildNewPatchRequestUrl, getGitHubRepoUrl } from '../config/site';
+
+const defaultIssueUrl = buildNewPatchRequestUrl({});
+const repoUrl = getGitHubRepoUrl();
+---
+
+<BaseLayout
+  title="Yama İste & Katkı Sağla"
+  description={`${SITE_CONFIG.name} üzerinde eksik oyunlar için Türkçe yama talep edin veya kendi çevirinizi toplulukla paylaşın.`}
+>
+  <div class="mx-auto max-w-5xl px-4 pt-12 pb-8 sm:px-6">
+    <div class="max-w-2xl">
+      <span class="inline-flex items-center rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+        Topluluk Katkısı
+      </span>
+      <h1 class="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">
+        Yama İste & Katkı Sağla
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-400">
+        Arşivde bulamadığın bir oyun için saniyeler içinde yama isteği oluşturabilir veya kendi
+        hazırladığın Türkçe çeviriyi tamamen şeffaf şekilde oyuncularla buluşturabilirsin.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <!-- Request a Patch Form -> Pre-filled GitHub Issue -->
+      <section class="card-surface rounded-2xl p-6 sm:p-7" aria-labelledby="request-heading">
+        <h2 id="request-heading" class="font-display text-xl font-bold text-white">
+          1. Yeni Türkçe Yama İste
+        </h2>
+        <p class="mt-2 text-sm text-slate-400">
+          Formu doldurduğunda GitHub Issues üzerinde başlığı ve detayları hazır bir talep ekranı açılır.
+        </p>
+
+        <form id="patch-request-form" class="mt-6 space-y-4">
+          <div>
+            <label for="req-game" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Oyun Adı *
+            </label>
+            <input
+              id="req-game"
+              type="text"
+              required
+              placeholder="Örn: Manor Lords, Frostpunk 2, Anno 1800"
+              class="mt-1.5 w-full rounded-xl border border-[#2C374D] bg-[#0C1018] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="req-platform" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Platform
+            </label>
+            <select
+              id="req-platform"
+              class="mt-1.5 w-full rounded-xl border border-[#2C374D] bg-[#0C1018] px-4 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+            >
+              <option value="Steam">Steam</option>
+              <option value="Epic Games">Epic Games</option>
+              <option value="GOG">GOG</option>
+              <option value="Game Pass">Game Pass</option>
+              <option value="Steam / Epic / GOG">Birden Fazla Platform</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="req-notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Ek Notlar (Opsiyonel)
+            </label>
+            <textarea
+              id="req-notes"
+              rows="3"
+              placeholder="Oyun sürümü, DLC bilgisi veya Steam mağaza bağlantısı..."
+              class="mt-1.5 w-full rounded-xl border border-[#2C374D] bg-[#0C1018] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-[#05120C] transition hover:bg-emerald-400"
+          >
+            GitHub'da Yama Talebi Oluştur ↗
+          </button>
+
+          <p class="text-center text-xs text-slate-500">
+            Doğrudan boş şablonla devam etmek için{' '}
+            <a href={defaultIssueUrl} target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">
+              buraya tıklayın
+            </a>
+            .
+          </p>
+        </form>
+      </section>
+
+      <!-- Contribute a Translation -->
+      <section class="card-surface rounded-2xl p-6 sm:p-7" aria-labelledby="contribute-heading">
+        <h2 id="contribute-heading" class="font-display text-xl font-bold text-white">
+          2. Kendi Çevirini Paylaş
+        </h2>
+        <p class="mt-2 text-sm text-slate-400">
+          Veritabanı yok! Yeni bir yama eklemek yalnızca <code class="rounded bg-[#0C1018] px-1.5 py-0.5 text-xs text-emerald-300">content/patches/&lt;slug&gt;.json</code> dosyası ekleyip Pull Request açmak kadar kolay.
+        </p>
+
+        <ol class="mt-6 space-y-3.5 text-sm text-slate-300">
+          <li class="flex gap-3 rounded-xl border border-[#232C3D] bg-[#0F141F] p-3.5">
+            <span class="font-mono text-xs font-bold text-emerald-400">01</span>
+            <div>
+              <strong class="block text-white">Yalnızca Dil Dosyalarını Paketle</strong>
+              <span class="text-xs text-slate-400">
+                `.zip` arşivinde sadece yerelleştirme dosyaları bulunsun; `.exe` kurulum veya oyun dosyaları kabul edilmez.
+              </span>
+            </div>
+          </li>
+          <li class="flex gap-3 rounded-xl border border-[#232C3D] bg-[#0F141F] p-3.5">
+            <span class="font-mono text-xs font-bold text-emerald-400">02</span>
+            <div>
+              <strong class="block text-white">CLI Aracı ile JSON + SHA-256 Üret</strong>
+              <code class="mt-1 block rounded bg-[#090C12] px-2.5 py-1.5 text-xs text-emerald-300">
+                npm run new-patch -- --zip yama.zip
+              </code>
+              <span class="mt-1 block text-xs text-slate-400">
+                Dosya boyutunu ve SHA-256 özetini otomatik hesaplayıp Zod şemasına uygun JSON oluşturur.
+              </span>
+            </div>
+          </li>
+          <li class="flex gap-3 rounded-xl border border-[#232C3D] bg-[#0F141F] p-3.5">
+            <span class="font-mono text-xs font-bold text-emerald-400">03</span>
+            <div>
+              <strong class="block text-white">VirusTotal Linki Ekle & PR Aç</strong>
+              <span class="text-xs text-slate-400">
+                Çevirmen/ekip kredilerin açıkça görünür; inceleme sonrası site otomatik güncellenir.
+              </span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={`${repoUrl}/pulls`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex flex-1 items-center justify-center rounded-xl border border-[#2C374D] bg-[#0F141F] px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/50 hover:text-emerald-300"
+          >
+            Pull Request Gönder ↗
+          </a>
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}?subject=TemizYama%20Çeviri%20Katkısı`}
+            class="inline-flex flex-1 items-center justify-center rounded-xl border border-[#2C374D] bg-[#0F141F] px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-sky-500/50 hover:text-sky-300"
+          >
+            E-posta ile Gönder
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ repoUrl }}>
+  const form = document.getElementById('patch-request-form');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const game = document.getElementById('req-game')?.value?.trim() || '';
+    const platform = document.getElementById('req-platform')?.value || 'Steam';
+    const notes = document.getElementById('req-notes')?.value?.trim() || 'Belirtilmedi';
+
+    const title = `[Yama İsteği] ${game}`;
+    const body = [
+      '### İstenen Oyun',
+      game,
+      '',
+      '### Platform',
+      platform,
+      '',
+      '### Ek Notlar',
+      notes,
+    ].join('\n');
+
+    const query = new URLSearchParams({ title, body });
+    const url = `${repoUrl}/issues/new?${query.toString()}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+</script>

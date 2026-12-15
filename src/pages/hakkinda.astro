@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, getGitHubRepoUrl } from '../config/site';
+
+const repoUrl = getGitHubRepoUrl();
+---
+
+<BaseLayout
+  title="Güvenlik, Kurulum SSS & Yasal Bilgilendirme"
+  description={`${SITE_CONFIG.name} güvenlik ilkeleri, SHA-256 doğrulama rehberi, kurulum SSS ve DMCA / telif politikası.`}
+>
+  <div class="mx-auto max-w-4xl px-4 pt-12 pb-8 sm:px-6">
+    <div>
+      <span class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+        Şeffaflık & Güven
+      </span>
+      <h1 class="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">
+        Güvenlik, Kurulum SSS & Yasal Bilgilendirme
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-400">
+        {SITE_CONFIG.name}, oyuncuların güvenle ve vakit kaybetmeden Türkçe yama indirebilmesi için
+        sıfır reklam ve tam şeffaflık prensibiyle geliştirilmiştir.
+      </p>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="mt-10 space-y-5" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="font-display text-2xl font-bold text-white">
+        Sıkça Sorulan Sorular
+      </h2>
+
+      <article class="card-surface rounded-2xl p-6">
+        <h3 class="font-display text-lg font-bold text-white">
+          Neden tamamen ücretsiz ve reklamsız?
+        </h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+          Türkçe yama ararken kısaltma linki labirentleri, sahte "İndir" butonları ve güven vermeyen
+          `.exe` kurulum dosyaları oyuncuların en büyük sorunu. {SITE_CONFIG.name}, tamamen statik
+          mimari ve ücretsiz açık kaynak altyapı (Cloudflare Pages / GitHub Releases) ile çalıştığı
+          için sunucu maliyeti sıfırdır; bu yüzden hiçbir reklama veya yönlendirme linkine ihtiyaç
+          duymaz.
+        </p>
+      </article>
+
+      <article class="card-surface rounded-2xl p-6">
+        <h3 class="font-display text-lg font-bold text-white">
+          Türkçe yama nasıl kurulur?
+        </h3>
+        <ol class="mt-3 space-y-2 text-sm leading-relaxed text-slate-300">
+          <li>1. İlgili oyunun yama sayfasından <strong>Doğrudan İndir</strong> butonuna tıklayarak `.zip` arşivini indirin.</li>
+          <li>2. İsterseniz indirdiğiniz arşivin SHA-256 kodunu aşağıdaki rehberle doğrulayın.</li>
+          <li>3. Arşivi klasöre çıkarın ve yama sayfasındaki <strong>Adım Adım Kurulum Rehberi</strong> bölümünde verilen platform dizinine kopyalayın.</li>
+          <li>4. Oyun büyük bir güncelleme aldığında yamanın da güncellenmesi gerekebilir; gerekirse sayfadaki <strong>Güncelleme İste</strong> butonundan bize bildirin.</li>
+        </ol>
+      </article>
+
+      <article id="sha256" class="card-surface scroll-mt-24 rounded-2xl p-6">
+        <h3 class="font-display text-lg font-bold text-white">
+          SHA-256 doğrulama kodu nedir ve nasıl kontrol edilir?
+        </h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+          <strong>SHA-256</strong>, bir dosyanın kriptografik parmak izidir. İndirdiğiniz dosyanın
+          yolda bozulmadığını veya üçüncü kişiler tarafından değiştirilmediğini %100 kesinlikle
+          kanıtlar.
+        </p>
+        <div class="mt-4 rounded-xl border border-[#232C3D] bg-[#0C1018] p-4">
+          <span class="block font-mono text-xs text-slate-400">Windows PowerShell:</span>
+          <code class="mt-1.5 block overflow-x-auto text-xs text-emerald-300">
+            Get-FileHash -Algorithm SHA256 ".\indirdiginiz-yama.zip"
+          </code>
+          <p class="mt-2.5 text-xs text-slate-400">
+            Çıkan 64 karakterlik <code class="text-slate-200">Hash</code> değeri, yama sayfasındaki
+            <strong>Güvenlik & Şeffaflık Kutusu</strong>'ndaki kodla birebir aynıysa dosya tamamen
+            orijinaldir.
+          </p>
+        </div>
+      </article>
+
+      <article class="card-surface rounded-2xl p-6">
+        <h3 class="font-display text-lg font-bold text-white">
+          VirusTotal raporu neden paylaşılıyor?
+        </h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+          Paylaştığımız yamalar yalnızca metin/yerelleştirme dosyaları içerir ve çalıştırılabilir kod
+          barındırmaz. Yine de her arşiv yayınlanmadan önce 70'ten fazla antivirüs motoruyla taranır
+          ve VirusTotal sonuç bağlantısı herkesin inceleyebilmesi için yama sayfasında açıkça yer alır.
+        </p>
+      </article>
+    </section>
+
+    <!-- Legal / DMCA Section -->
+    <section
+      id="yasal"
+      class="card-surface mt-12 scroll-mt-24 rounded-2xl border-amber-500/25 p-6 sm:p-8"
+      aria-labelledby="legal-heading"
+    >
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/10 text-amber-300">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </span>
+        <h2 id="legal-heading" class="font-display text-2xl font-bold text-white">
+          DMCA, Telif ve Emek Hakkı Politikası
+        </h2>
+      </div>
+
+      <div class="mt-5 space-y-3.5 text-sm leading-relaxed text-slate-300">
+        <p>
+          <strong>1. Oyun Dosyası ve Crack Paylaşılmaz:</strong> {SITE_CONFIG.name} üzerinde hiçbir
+          oyunun kopyası, telifli oyun ikilisi (`.exe`/`.dll`), korsan içerik veya lisans korumasını
+          aşan araç (crack/patcher) barındırılmaz ve bağlantısı verilmez. Yalnızca orijinal oyun
+          sahiplerinin kullanabileceği yerelleştirme / dil dosyaları sunulur.
+        </p>
+        <p>
+          <strong>2. Çevirmen Emeğine Saygı:</strong> Platformda yalnızca kendi hazırladığımız veya
+          çevirmen/ekip izni ve açık kaynak kredisi bulunan topluluk yamaları yayımlanır. Her yama
+          sayfasında çevirmen/ekip bilgisi ve profil bağlantısı şeffaf biçimde gösterilir.
+        </p>
+        <p>
+          <strong>3. Hak Sahipleri ve Kaldırma Talepleri (DMCA):</strong> Bir oyun geliştiricisi,
+          yayıncı veya çeviri sahibi olarak herhangi bir içeriğin kaldırılmasını ya da kredi
+          bilgisinin güncellenmesini talep ediyorsanız lütfen doğrudan bizimle iletişime geçin.
+          Talepler en geç 48 saat içinde işleme alınır.
+        </p>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3 border-t border-[#232C3D] pt-5 text-xs">
+        <a
+          href={`mailto:${SITE_CONFIG.contactEmail}?subject=TemizYama%20Telif%20/%20DMCA%20Bildirimi`}
+          class="inline-flex items-center gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 font-semibold text-amber-200 transition hover:bg-amber-500/20"
+        >
+          E-posta: {SITE_CONFIG.contactEmail}
+        </a>
+        <a
+          href={`${repoUrl}/issues/new?title=%5BTelif%20/%20Kald%C4%B1rma%20Talebi%5D`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-[#2C374D] bg-[#0F141F] px-4 py-2.5 font-semibold text-slate-200 transition hover:border-slate-400"
+        >
+          GitHub Üzerinden Bildir ↗
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

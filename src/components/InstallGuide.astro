@@ -1,0 +1,80 @@
+---
+import type { InstallPath } from '../schemas/patch';
+import { getPlatformLabel } from '../lib/format';
+
+interface Props {
+  installPaths?: InstallPath[];
+  installSteps: string[];
+}
+
+const { installPaths = [], installSteps } = Astro.props;
+
+function formatStepHtml(step: string): string {
+  const escaped = step
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return escaped
+    .replace(/`([^`]+)`/g, '<code class="rounded bg-[#0C1018] border border-[#232C3D] px-1.5 py-0.5 font-mono text-xs text-emerald-300">$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-white">$1</strong>');
+}
+---
+
+<section class="card-surface rounded-2xl p-6" aria-labelledby="install-heading">
+  <div class="flex items-center gap-2.5">
+    <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-500/35 bg-sky-500/10 text-sky-400">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+      </svg>
+    </span>
+    <div>
+      <h2 id="install-heading" class="font-display text-lg font-bold text-white">
+        Adım Adım Kurulum Rehberi
+      </h2>
+      <p class="text-xs text-slate-400">Platformunuza uygun oyun klasör yolunu kopyalayıp adımları izleyin.</p>
+    </div>
+  </div>
+
+  {installPaths.length > 0 && (
+    <div class="mt-5 space-y-2.5">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        Varsayılan Kurulum Klasörleri
+      </h3>
+      {installPaths.map((item) => (
+        <div class="flex flex-col gap-2 rounded-xl border border-[#232C3D] bg-[#0C1018] p-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0 flex-1">
+            <span class="inline-block rounded bg-[#151B28] px-2 py-0.5 text-[11px] font-semibold text-sky-300">
+              {getPlatformLabel(item.platform)}
+            </span>
+            <code class="mt-1.5 block overflow-x-auto whitespace-nowrap text-xs text-slate-200">
+              {item.path}
+            </code>
+          </div>
+          <button
+            type="button"
+            class="copy-btn inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#2C374D] bg-[#151B28] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-emerald-500/50 hover:text-emerald-300"
+            data-copy={item.path}
+            data-copied-label="Yol Kopyalandı ✓"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <span class="copy-label">Kopyala</span>
+          </button>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <ol class="mt-5 space-y-3">
+    {installSteps.map((step, index) => (
+      <li class="flex items-start gap-3.5 rounded-xl border border-[#232C3D]/80 bg-[#101622] p-4">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 font-mono text-xs font-bold text-emerald-300 ring-1 ring-emerald-500/35">
+          {index + 1}
+        </span>
+        <p class="text-sm leading-relaxed text-slate-300" set:html={formatStepHtml(step)} />
+      </li>
+    ))}
+  </ol>
+</section>
