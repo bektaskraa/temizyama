@@ -1,0 +1,60 @@
+{
+  "slug": "cities-skylines-2",
+  "title": "Cities: Skylines II",
+  "description": "Cities: Skylines II için arayüz, eğitim mesajları, politika açıklamaları, Chirper gönderileri ve tüm ücretsiz güncellemeleri kapsayan kapsamlı Türkçe yama.",
+  "coverImage": "/images/patches/cities-skylines-2.jpg",
+  "genres": ["Simülasyon", "Strateji"],
+  "platforms": ["Steam", "GamePass"],
+  "patchVersion": "v1.4.2",
+  "gameVersion": "1.2.3f1+",
+  "translationType": "AI + Düzenleme",
+  "status": "Güncelleniyor",
+  "completionPercent": 96,
+  "fileSizeMb": 4.8,
+  "downloadUrl": "https://github.com/bektaskraa/temizyama/releases/download/PLACEHOLDER-cities-skylines-2-v1.4.2/Cities-Skylines-II-TR-v1.4.2.zip",
+  "sha256": "PLACEHOLDER_SHA256_CITIES_SKYLINES_2_RUN_NPM_NEW_PATCH_TO_FILL",
+  "virusTotalUrl": "https://www.virustotal.com/gui/file/PLACEHOLDER_CITIES_SKYLINES_2",
+  "translators": [
+    {
+      "name": "TemizYama Topluluğu",
+      "role": "Çeviri, Redaksiyon & Terim Kontrolü",
+      "url": "https://github.com/bektaskraa/temizyama"
+    }
+  ],
+  "installPaths": [
+    {
+      "platform": "Steam",
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Cities Skylines II\\Cities2_Data\\StreamingAssets\\Data~"
+    },
+    {
+      "platform": "GamePass",
+      "path": "C:\\XboxGames\\Cities- Skylines II - PC Edition\\Content\\Cities2_Data\\StreamingAssets\\Data~"
+    }
+  ],
+  "installSteps": [
+    "Oyunun tamamen kapalı olduğundan emin olun ve indirdiğiniz .zip arşivini klasöre çıkarın.",
+    "Arşiv içinden çıkan `tr-TR.loc` dil dosyasını aşağıda platformunuza uygun kopyalanabilir `Data~` klasörüne yapıştırın.",
+    "Oyun içi `Options > Interface > Language` menüsünden **Türkçe** seçeneğini aktif edin.",
+    "Değişikliklerin tüm metinlere uygulanması için oyunu yeniden başlatın. Eski sürümden güncelliyorsanız mevcut `tr-TR.loc` dosyasının üzerine yazın."
+  ],
+  "changelog": [
+    {
+      "version": "v1.4.2",
+      "date": "2026-12-10",
+      "notes": [
+        "1.2.3f1 oyun yamasıyla eklenen yeni ekonomi ve bölgeleme terimleri Türkçeye çevrildi.",
+        "Ulaşım ve elektrik şebekesi araç ipuçlarındaki taşma hataları düzeltildi.",
+        "Chirper vatandaş mesajlarında doğal Türkçe iyileştirmeleri yapıldı."
+      ]
+    },
+    {
+      "version": "v1.3.0",
+      "date": "2026-10-18",
+      "notes": [
+        "Tüm ana arayüz, politika, kilometre taşı ve başarı açıklamaları tamamlandı.",
+        "Türkçe karakter (ğ, ş, ı, İ, ö, ü, ç) font uyumluluğu doğrulandı."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-10"
+}

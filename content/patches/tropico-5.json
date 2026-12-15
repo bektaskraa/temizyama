@@ -1,0 +1,63 @@
+{
+  "slug": "tropico-5",
+  "title": "Tropico 5",
+  "description": "Tropico 5 ana oyun, senaryo görevleri, fermanlar, anayasa seçenekleri ve Waterborne / Espionage DLC içeriklerini kapsayan eksiksiz el çevirisi Türkçe yama.",
+  "coverImage": "/images/patches/tropico-5.jpg",
+  "genres": ["Strateji", "Simülasyon"],
+  "platforms": ["Steam", "Epic", "GOG"],
+  "patchVersion": "v2.1.0",
+  "gameVersion": "1.10 (Complete Collection)",
+  "translationType": "El Çevirisi",
+  "status": "Tamamlandı",
+  "completionPercent": 100,
+  "fileSizeMb": 3.2,
+  "downloadUrl": "https://github.com/bektaskraa/temizyama/releases/download/PLACEHOLDER-tropico-5-v2.1.0/Tropico-5-TR-v2.1.0.zip",
+  "sha256": "PLACEHOLDER_SHA256_TROPICO_5_RUN_NPM_NEW_PATCH_TO_FILL",
+  "virusTotalUrl": "https://www.virustotal.com/gui/file/PLACEHOLDER_TROPICO_5",
+  "translators": [
+    {
+      "name": "TemizYama Topluluğu",
+      "role": "El Çevirisi & Kalite Kontrol",
+      "url": "https://github.com/bektaskraa/temizyama"
+    }
+  ],
+  "installPaths": [
+    {
+      "platform": "Steam",
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Tropico 5\\Local"
+    },
+    {
+      "platform": "Epic",
+      "path": "C:\\Program Files\\Epic Games\\Tropico5\\Local"
+    },
+    {
+      "platform": "GOG",
+      "path": "C:\\GOG Games\\Tropico 5\\Local"
+    }
+  ],
+  "installSteps": [
+    "İndirdiğiniz `.zip` dosyasını güvenli bir klasöre çıkarın (yalnızca `.hpk` dil paketini içerir, kurulum `.exe` dosyası yoktur).",
+    "Oyunun kurulu olduğu dizindeki `Local` klasörünü açın ve isterseniz mevcut `English.hpk` dosyasının yedeğini alın.",
+    "Arşiv içindeki `English.hpk` Türkçe yerelleştirme paketini `Local` klasörüne kopyalayıp dosya değişimini onaylayın.",
+    "Oyunu normal şekilde başlatın; tüm menüler, diyaloglar ve El Presidente konuşmaları Türkçe açılacaktır."
+  ],
+  "changelog": [
+    {
+      "version": "v2.1.0",
+      "date": "2026-11-24",
+      "notes": [
+        "Complete Collection (Waterborne ve Espionage dahil) tüm DLC metinleri %100 tamamlandı.",
+        "Anayasa ve ferman ekranlarındaki uzun satır kesilmeleri düzeltildi.",
+        "Epic Games ve GOG sürümleriyle tam uyumluluk test edildi."
+      ]
+    },
+    {
+      "version": "v2.0.0",
+      "date": "2026-08-15",
+      "notes": [
+        "Ana hikaye ve 15 senaryo görevinin tamamı sıfırdan gözden geçirilerek el çevirisi tamamlandı."
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-24"
+}
