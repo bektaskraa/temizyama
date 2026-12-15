@@ -1,0 +1,29 @@
+{
+  "name": "temizyama",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reklamsız, virüssüz, doğrudan indirilebilir Türkçe oyun yamaları platformu.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "new-patch": "node scripts/add-patch.mjs",
+    "validate-patches": "vitest run tests/patch-schema.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "tailwindcss": "^4.1.4",
+    "zod": "^3.24.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
