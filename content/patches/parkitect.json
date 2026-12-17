@@ -33,7 +33,7 @@
   "installSteps": [
     "Oyunun kapalı olduğundan emin olun ve indirdiğiniz `.zip` arşivini klasöre çıkarın (yalnızca `TurkishTranslation.dll` ve `tr.po` dosyalarını içerir).",
     "Çıkan `TurkishTranslation.dll` ve `tr.po` dosyalarını `Belgeler\\Parkitect\\Mods\\TurkishTranslation` klasörüne kopyalayın (klasör yoksa oluşturun).",
-    "Parkitect'i açın; oyun otomatik olarak Türkçe başlar. Geçmezse **Settings > Mods** menüsünden **Türkçe Yama (Turkish Translation)** modunu aktif edip **Settings > General > Language** altından **Türkçe (Turkish)** seçin.",
+    "Parkitect'i açın; oyun otomatik olarak Türkçe başlar. Geçmezse **Settings > Mods** menüsünden **Türkçe Yama (Turkish Translation)** modunu aktif edip **ana menünün en altındaki dil seçeneklerinden** **Türkçe (Turkish)** seçin.",
     "**Beta Notu:** Bu sürüm hâlâ geliştirme aşamasındadır ve bazı oyun içi metinlerde veya arayüzlerde hatalar barındırabilir; karşılaştığınız sorunları sağdaki **Sorun Bildir** butonundan iletebilirsiniz."
   ],
   "changelog": [
