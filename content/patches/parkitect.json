@@ -1,0 +1,51 @@
+{
+  "slug": "parkitect",
+  "title": "Parkitect",
+  "description": "Parkitect (Taste of Adventure ve Booms & Blooms DLC'leri dahil) için menüler, senaryolar, ziyaretçi/çalışan isimleri ve Türkçe yazı tipi desteğini kapsayan Beta Türkçe yama modu. Beta sürümü olduğu için bazı ekranlarda küçük metin/çeviri hataları bulunabilir.",
+  "coverImage": "/images/patches/parkitect.jpg",
+  "genres": ["Simülasyon", "Strateji", "Indie"],
+  "platforms": ["Steam", "GOG"],
+  "patchVersion": "v2.0.0-beta",
+  "gameVersion": "1.12f9+",
+  "status": "Beta",
+  "completionPercent": 95,
+  "fileSizeMb": 0.25,
+  "downloadUrl": "https://github.com/bektaskraa/temizyama/releases/download/parkitect-v2.0.0-beta/Parkitect-TR-v2.0.0-beta.zip",
+  "sha256": "718af38892b025559b4ef8ec5dc4f62765ab6021eb5830c39a1d48d2987fb2dd",
+  "virusTotalUrl": "https://www.virustotal.com/gui/file/718af38892b025559b4ef8ec5dc4f62765ab6021eb5830c39a1d48d2987fb2dd",
+  "translators": [
+    {
+      "name": "Bektaş Kara",
+      "role": "Çeviri & Mod Geliştirme",
+      "url": "https://github.com/bektaskraa"
+    }
+  ],
+  "installPaths": [
+    {
+      "platform": "Steam",
+      "path": "%USERPROFILE%\\Documents\\Parkitect\\Mods\\TurkishTranslation"
+    },
+    {
+      "platform": "GOG",
+      "path": "%USERPROFILE%\\Documents\\Parkitect\\Mods\\TurkishTranslation"
+    }
+  ],
+  "installSteps": [
+    "Oyunun kapalı olduğundan emin olun ve indirdiğiniz `.zip` arşivini klasöre çıkarın (yalnızca `TurkishTranslation.dll` ve `tr.po` dosyalarını içerir).",
+    "Çıkan `TurkishTranslation.dll` ve `tr.po` dosyalarını `Belgeler\\Parkitect\\Mods\\TurkishTranslation` klasörüne kopyalayın (klasör yoksa oluşturun).",
+    "Parkitect'i açın; oyun otomatik olarak Türkçe başlar. Geçmezse **Settings > Mods** menüsünden **Türkçe Yama (Turkish Translation)** modunu aktif edip **Settings > General > Language** altından **Türkçe (Turkish)** seçin.",
+    "**Beta Notu:** Bu sürüm hâlâ geliştirme aşamasındadır ve bazı oyun içi metinlerde veya arayüzlerde hatalar barındırabilir; karşılaştığınız sorunları sağdaki **Sorun Bildir** butonundan iletebilirsiniz."
+  ],
+  "changelog": [
+    {
+      "version": "v2.0.0-beta",
+      "date": "2026-12-17",
+      "notes": [
+        "Beta yayın: Ana oyun, Taste of Adventure ve Booms & Blooms DLC metinleri (2.904 satır) ile ana/DLC sefer harita başlıkları eklendi.",
+        "Ziyaretçi ve çalışanlar için Türkçe isim/soyisim listesi ve Türkçe karakterler için dinamik yazı tipi desteği eklendi.",
+        "Bilinen durum: Beta aşamasında olduğu için oyun içi testlerde bazı çeviri/terim ve arayüz hataları çıkabilir."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-17"
+}
