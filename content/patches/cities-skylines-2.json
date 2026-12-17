@@ -1,59 +1,50 @@
 {
   "slug": "cities-skylines-2",
   "title": "Cities: Skylines II",
-  "description": "Cities: Skylines II için arayüz, eğitim mesajları, politika açıklamaları, Chirper gönderileri ve tüm ücretsiz güncellemeleri kapsayan kapsamlı Türkçe yama.",
+  "description": "Cities: Skylines II için ana oyun arayüzü, politika ve araç ipuçları, Türkçe vatandaş/sokak isimleri ve popüler modları kapsayan doğrudan kurulabilir Türkçe yama.",
   "coverImage": "/images/patches/cities-skylines-2.jpg",
   "genres": ["Simülasyon", "Strateji"],
   "platforms": ["Steam", "GamePass"],
-  "patchVersion": "v1.4.2",
-  "gameVersion": "1.2.3f1+",
-  "status": "Güncelleniyor",
-  "completionPercent": 96,
-  "fileSizeMb": 4.8,
-  "downloadUrl": "https://github.com/bektaskraa/temizyama/releases/download/PLACEHOLDER-cities-skylines-2-v1.4.2/Cities-Skylines-II-TR-v1.4.2.zip",
-  "sha256": "PLACEHOLDER_SHA256_CITIES_SKYLINES_2_RUN_NPM_NEW_PATCH_TO_FILL",
-  "virusTotalUrl": "https://www.virustotal.com/gui/file/PLACEHOLDER_CITIES_SKYLINES_2",
+  "patchVersion": "v3.0.0",
+  "gameVersion": "1.2.x+",
+  "status": "Tamamlandı",
+  "completionPercent": 100,
+  "fileSizeMb": 0.62,
+  "downloadUrl": "https://github.com/bektaskraa/temizyama/releases/download/cities-skylines-2-v3.0.0/Cities-Skylines-II-TR-v3.0.0.zip",
+  "sha256": "bc6bd897632e8c9fc0189885a5c140071744c1573e7747e7b4aed1473ab8b1a7",
+  "virusTotalUrl": "https://www.virustotal.com/gui/file/bc6bd897632e8c9fc0189885a5c140071744c1573e7747e7b4aed1473ab8b1a7",
   "translators": [
     {
-      "name": "TemizYama Topluluğu",
-      "role": "Çeviri, Redaksiyon & Terim Kontrolü",
-      "url": "https://github.com/bektaskraa/temizyama"
+      "name": "Bektaş Kara",
+      "role": "Çeviri & Mod Geliştirme",
+      "url": "https://github.com/bektaskraa"
     }
   ],
   "installPaths": [
     {
       "platform": "Steam",
-      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Cities Skylines II\\Cities2_Data\\StreamingAssets\\Data~"
+      "path": "%USERPROFILE%\\AppData\\LocalLow\\Colossal Order\\Cities Skylines II\\Mods\\TurkishPatch"
     },
     {
       "platform": "GamePass",
-      "path": "C:\\XboxGames\\Cities- Skylines II - PC Edition\\Content\\Cities2_Data\\StreamingAssets\\Data~"
+      "path": "%USERPROFILE%\\AppData\\LocalLow\\Colossal Order\\Cities Skylines II\\Mods\\TurkishPatch"
     }
   ],
   "installSteps": [
-    "Oyunun tamamen kapalı olduğundan emin olun ve indirdiğiniz .zip arşivini klasöre çıkarın.",
-    "Arşiv içinden çıkan `tr-TR.loc` dil dosyasını aşağıda platformunuza uygun kopyalanabilir `Data~` klasörüne yapıştırın.",
-    "Oyun içi `Options > Interface > Language` menüsünden **Türkçe** seçeneğini aktif edin.",
-    "Değişikliklerin tüm metinlere uygulanması için oyunu yeniden başlatın. Eski sürümden güncelliyorsanız mevcut `tr-TR.loc` dosyasının üzerine yazın."
+    "Oyunun tamamen kapalı olduğundan emin olun ve indirdiğiniz `.zip` arşivini klasöre çıkarın.",
+    "Arşiv içinden çıkan `TurkishPatch.dll` dosyasını aşağıda yer alan `Mods\\TurkishPatch` klasörüne kopyalayın (`TurkishPatch` klasörü yoksa oluşturun).",
+    "Oyunu başlatın; yama orijinal oyun dosyalarını değiştirmeden ana menü, oyun içi metinler, Türkçe sokak/vatandaş isimleri ve desteklenen modları otomatik olarak Türkçeleştirir."
   ],
   "changelog": [
     {
-      "version": "v1.4.2",
-      "date": "2026-12-10",
+      "version": "v3.0.0",
+      "date": "2026-12-06",
       "notes": [
-        "1.2.3f1 oyun yamasıyla eklenen yeni ekonomi ve bölgeleme terimleri Türkçeye çevrildi.",
-        "Ulaşım ve elektrik şebekesi araç ipuçlarındaki taşma hataları düzeltildi.",
-        "Chirper vatandaş mesajlarında doğal Türkçe iyileştirmeleri yapıldı."
-      ]
-    },
-    {
-      "version": "v1.3.0",
-      "date": "2026-10-18",
-      "notes": [
-        "Tüm ana arayüz, politika, kilometre taşı ve başarı açıklamaları tamamlandı.",
-        "Türkçe karakter (ğ, ş, ı, İ, ö, ü, ç) font uyumluluğu doğrulandı."
+        "Temel oyun, Türkçe vatandaş/sokak isimleri ve popüler mod çevirileri tek bir `TurkishPatch.dll` modunda birleştirildi.",
+        "I18NEverywhere kullanan modlarla otomatik senkronizasyon desteği eklendi.",
+        "Orijinal oyun dosyalarına dokunmadığı için oyun güncellemelerinden etkilenmez."
       ]
     }
   ],
-  "updatedAt": "2026-12-10"
+  "updatedAt": "2026-12-06"
 }

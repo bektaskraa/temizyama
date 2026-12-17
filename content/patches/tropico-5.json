@@ -1,23 +1,23 @@
 {
   "slug": "tropico-5",
   "title": "Tropico 5",
-  "description": "Tropico 5 ana oyun, senaryo görevleri, fermanlar, anayasa seçenekleri ve Waterborne / Espionage DLC içeriklerini kapsayan eksiksiz Türkçe yama.",
+  "description": "Tropico 5 ana oyun, senaryo görevleri, fermanlar, anayasa seçenekleri ve DLC metinlerini kapsayan doğrudan kurulabilir Türkçe yama.",
   "coverImage": "/images/patches/tropico-5.jpg",
   "genres": ["Strateji", "Simülasyon"],
   "platforms": ["Steam", "Epic", "GOG"],
-  "patchVersion": "v2.1.0",
+  "patchVersion": "v1.0.0",
   "gameVersion": "1.10 (Complete Collection)",
   "status": "Tamamlandı",
   "completionPercent": 100,
-  "fileSizeMb": 3.2,
-  "downloadUrl": "https://github.com/bektaskraa/temizyama/releases/download/PLACEHOLDER-tropico-5-v2.1.0/Tropico-5-TR-v2.1.0.zip",
-  "sha256": "PLACEHOLDER_SHA256_TROPICO_5_RUN_NPM_NEW_PATCH_TO_FILL",
-  "virusTotalUrl": "https://www.virustotal.com/gui/file/PLACEHOLDER_TROPICO_5",
+  "fileSizeMb": 1.15,
+  "downloadUrl": "https://github.com/bektaskraa/temizyama/releases/download/tropico-5-v1.0.0/Tropico-5-TR-v1.0.0.zip",
+  "sha256": "3efd17ccf90cce1d4536db2fbefd707ac7b1b7e34208599d8aab388953fced25",
+  "virusTotalUrl": "https://www.virustotal.com/gui/file/3efd17ccf90cce1d4536db2fbefd707ac7b1b7e34208599d8aab388953fced25",
   "translators": [
     {
-      "name": "TemizYama Topluluğu",
-      "role": "Çeviri & Kalite Kontrol",
-      "url": "https://github.com/bektaskraa/temizyama"
+      "name": "Bektaş Kara",
+      "role": "Çeviri & Paketleme",
+      "url": "https://github.com/bektaskraa"
     }
   ],
   "installPaths": [
@@ -35,28 +35,20 @@
     }
   ],
   "installSteps": [
-    "İndirdiğiniz `.zip` dosyasını güvenli bir klasöre çıkarın (yalnızca `.hpk` dil paketini içerir, kurulum `.exe` dosyası yoktur).",
+    "İndirdiğiniz `.zip` dosyasını klasöre çıkarın (yalnızca `English.hpk` dil paketini içerir).",
     "Oyunun kurulu olduğu dizindeki `Local` klasörünü açın ve isterseniz mevcut `English.hpk` dosyasının yedeğini alın.",
     "Arşiv içindeki `English.hpk` Türkçe yerelleştirme paketini `Local` klasörüne kopyalayıp dosya değişimini onaylayın.",
-    "Oyunu normal şekilde başlatın; tüm menüler, diyaloglar ve El Presidente konuşmaları Türkçe açılacaktır."
+    "Oyunu başlatın; tüm menüler, görevler, fermanlar ve diyaloglar Türkçe açılacaktır."
   ],
   "changelog": [
     {
-      "version": "v2.1.0",
-      "date": "2026-11-24",
+      "version": "v1.0.0",
+      "date": "2026-12-05",
       "notes": [
-        "Complete Collection (Waterborne ve Espionage dahil) tüm DLC metinleri %100 tamamlandı.",
-        "Anayasa ve ferman ekranlarındaki uzun satır kesilmeleri düzeltildi.",
-        "Epic Games ve GOG sürümleriyle tam uyumluluk test edildi."
-      ]
-    },
-    {
-      "version": "v2.0.0",
-      "date": "2026-08-15",
-      "notes": [
-        "Ana hikaye ve 15 senaryo görevinin tamamı sıfırdan gözden geçirilerek çevirisi tamamlandı."
+        "Complete Collection dahil tüm oyun metinleri Türkçeye çevrildi ve `English.hpk` paketi doğrulandı.",
+        "Steam, Epic Games ve GOG sürümleri için doğrudan kurulum paketi hazırlandı."
       ]
     }
   ],
-  "updatedAt": "2026-11-24"
+  "updatedAt": "2026-12-05"
 }
