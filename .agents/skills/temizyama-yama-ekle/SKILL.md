@@ -59,7 +59,7 @@ Asla manuel veya tahmini hash yazma. Aşağıdaki yöntemlerden birini kullan:
   - Hangi dosyanın hangi klasöre kopyalanacağı (`` `dosya.ext` `` şeklinde).
   - Üzerine yazılan dosya varsa yedekleme adımı.
   - Oyun içi dil menüsünden Türkçe seçilmesi gerekiyorsa tam menü yolu (`Options > Interface > Language > Türkçe`).
-- **`virusTotalUrl`:** Gerçek SHA-256 taramasının VirusTotal linki (`https://www.virustotal.com/gui/file/<sha256>`).
+- **`virusTotalUrl` (Canlı Tarama Zorunlu):** Gerçek SHA-256 linkini (`https://www.virustotal.com/gui/file/<sha256>`) eklemeden önce paketlenen `.zip` dosyasını mutlaka VirusTotal'da tarat (Antigravity `browser` subagent ile dosyayı `browser_sandbox/uploads/` altına koyup `https://www.virustotal.com/gui/home/upload` üzerinden yükleyerek `"Item not found"` olmadığını ve temiz tarama sonucunu doğrula; CAPTCHA çıkarsa kullanıcıdan onay iste).
 - **`changelog` & `updatedAt`:** Güncel tarih `YYYY-AA-GG` formatında, en yeni sürüm listenin en başında.
 
 ### 5. Doğrulama (Zorunlu)
