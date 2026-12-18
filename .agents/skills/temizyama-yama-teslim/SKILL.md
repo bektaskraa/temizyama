@@ -13,7 +13,72 @@ Başka bir sohbette veya projede bir Türkçe oyun yaması geliştirildiğinde, 
 
 ---
 
-## 1. Başka Bir Modele / Sohbete Sorulacak Hazır Prompt
+## 0. Sıfırdan Türkçe Yama Geliştirme + Kurulum + Teslim Promptu
+
+Yeni bir oyun için sıfırdan başka bir AI ajanına yama yaptırırken (hem bilgisayarına kursun hem de onaylayınca TemizYama'da paylaşılabilir standart paketi hazırlasın diye) aşağıdaki promptu kullan:
+
+```text
+Bilgisayarımda kurulu olan "[OYUN ADI]" oyunu için sıfırdan, yüksek kaliteli ve TemizYama platformunda paylaşılabilir standartta bir Türkçe yama geliştir ve bilgisayarıma kur.
+
+## 1. İnceleme ve Mimari (Orijinal Dosyaları Koruma)
+- Önce bilgisayarımda oyunun kurulu olduğu dizini ve varsa Belgeler/AppData mod/dil klasörlerini tespit et (Steam `libraryfolders.vdf`, Epic, GOG veya XboxGames kontrol et). Bulamazsan bana sor, tahminde bulunma.
+- Oyunun dil ve font sistemini analiz et.
+- Mümkünse oyunun resmi mod / ek dil klasörünü kullanarak orijinal oyun dosyalarına dokunmadan (güncelleme dostu) bir yama geliştir. Bu mümkün değilse yalnızca ilgili dil dosyasını değiştir ve orijinalini mutlaka yedekle.
+- Eğer oyunun varsayılan fontu Türkçe karakterleri (ğ, Ğ, ü, Ü, ş, Ş, ı, İ, ö, Ö, ç, Ç) desteklemiyorsa Türkçe karakter desteğini de yamaya dahil et.
+
+## 2. Çeviri ve Teknik Kalite Kuralları
+- Oyundaki tüm arayüz, menü, ayar, öğretici, ipucu, eşya/yapı açıklaması ve diyalog metinlerini eksiksiz çıkar ve doğal, oyun jargonuyla uyumlu akıcı Türkçeye çevir.
+- Kod içi yer tutucuları ve etiketleri (`{0}`, `%s`, `%d`, `\n`, `<color=...>`, `[icon]` vb.) ve dosya kodlamasını (UTF-8 / BOM gerekiyorsa) kesinlikle bozma; çeviri sonrası otomatik doğrulama/tag kontrolü yap.
+- Yama dosyası oyun dışı çalıştırılabilir kurulum `.exe`, `.bat`, `.ps1` veya korsan/crack dosyası içermemelidir.
+
+## 3. Bilgisayarıma Güvenli Kurulum (Test Etmem İçin)
+- Üzerine yazılacak orijinal dosya varsa önce aynı dizinde `_temizyama_backup` klasörüne yedeğini al.
+- Hazırladığın yamayı bilgisayarımdaki gerçek oyun/mod klasörüne kur ki oyunu açıp test edebileyim.
+- Oyunda açıp Türkçe'yi seçmem gereken özel bir menü adımı varsa bana açıkça söyle.
+
+## 4. TemizYama Paylaşım Paketi (Export & Handoff)
+Geliştirme ve test dosyalarını ayrı tutarak, başka kullanıcıların da kurabileceği temiz bir paylaşım paketi hazırla:
+1. Geliştirme klasöründen bağımsız bir `temizyama-export/` klasörü oluştur ve içine YALNIZCA oyuncuların kuracağı nihai yama dosyalarını koy (kaynak kod `.cs`/`.js`, `.bat`, `.exe`, `.ps1`, `chunks/`, kayıt dosyası `.sav`, geçici veya yedek dosyalar KESİNLİKLE olmasın). Bu klasörün içeriği doğrudan hedef oyun/mod klasörüne açıldığında çalışacak yapıda olsun.
+2. Aynı dizine aşağıdaki formatta `temizyama-handoff.json` dosyası oluştur:
+
+{
+  "title": "Oyunun Resmi Adı",
+  "slug": "oyun-adi-kebab-case",
+  "steamAppId": "Steam AppID (varsa)",
+  "patchVersion": "v1.0.0",
+  "gameVersion": "Bilgisayarımda tespit ettiğin uyumlu oyun sürümü",
+  "status": "Tamamlandı | Beta | Güncelleniyor",
+  "completionPercent": 100,
+  "genres": ["Tür1", "Tür2"],
+  "platforms": ["Steam"],
+  "description": "Oyuncuya yönelik 1-2 cümlelik net açıklama (AI/El çevirisi gibi üretim yöntemi yazma; eksik/beta durumu varsa belirt).",
+  "filesDir": "temizyama-export klasörünün tam yolu",
+  "includedFiles": ["Yalnızca dahil edilen nihai dosya adları"],
+  "installPaths": [
+    { "platform": "Steam", "path": "Dosyaların kopyalanacağı TAM standart hedef klasör yolu" }
+  ],
+  "installSteps": [
+    "Adım 1 (dosya adları `backtick`, önemli menüler **kalın**)",
+    "Adım 2 (oyun içi dil/mod seçimi gerekiyorsa tam menü yolu)"
+  ],
+  "knownIssues": [
+    "Varsa bilinen eksikler/hatalar (yoksa boş dizi [])"
+  ],
+  "changelogNotes": [
+    "Bu sürümde yapılanların özeti"
+  ]
+}
+
+## 5. Teslim Özeti
+İşin bitince bana şunları tek mesajda özetle:
+1. Yamayı bilgisayarımda nereye kurduğunu ve oyunda açıp nasıl test edeceğimi.
+2. Varsa tespit ettiğin bilinen hataları veya eksik kalan kısımları.
+3. Ben test edip onayladıktan sonra TemizYama'ya yükletmek için paylaşacağım `temizyama-handoff.json` dosyasının tam yolunu.
+```
+
+---
+
+## 1. Başka Bir Modele / Sohbete Sorulacak Hazır Prompt (Mevcut Yama İçin)
 
 Yama geliştirdiğin başka bir sohbetteki AI ajanına aşağıdaki promptu birebir yapıştır; sana TemizYama'nın doğrudan okuyup yayınlayabileceği standart paketi hazırlayacaktır:
 
