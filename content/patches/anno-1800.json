@@ -1,0 +1,45 @@
+{
+  "slug": "anno-1800",
+  "title": "Anno 1800",
+  "description": "Anno 1800 ve tüm DLC içerikleri için arayüz, görev, diyalog ve eşya metinlerini kapsayan Türkçe dil yaması. Oyunun resmi mod sistemiyle çalışır, orijinal oyun dosyalarına dokunmaz.",
+  "coverImage": "/images/patches/anno-1800.jpg",
+  "genres": ["Strateji", "Simülasyon", "Şehir Kurma"],
+  "platforms": ["Steam"],
+  "patchVersion": "v1.0.0",
+  "gameVersion": "Steam Build 16367353",
+  "status": "Tamamlandı",
+  "completionPercent": 100,
+  "fileSizeMb": 1.9,
+  "downloadUrl": "https://github.com/bektaskraa/temizyama/releases/download/anno-1800-v1.0.0/Anno-1800-TR-v1.0.0.zip",
+  "sha256": "ab25f5f4037805e01d0cf1f1527b8a46c6a3844e371bc9a4e88d187b8f228fdf",
+  "virusTotalUrl": "https://www.virustotal.com/gui/file/ab25f5f4037805e01d0cf1f1527b8a46c6a3844e371bc9a4e88d187b8f228fdf",
+  "translators": [
+    {
+      "name": "Bektaş Kara",
+      "role": "Çeviri & Mod Paketleme",
+      "url": "https://github.com/bektaskraa"
+    }
+  ],
+  "installPaths": [
+    {
+      "platform": "Steam",
+      "path": "%USERPROFILE%\\Documents\\Anno 1800\\mods"
+    }
+  ],
+  "installSteps": [
+    "İndirdiğiniz `.zip` arşivini klasöre çıkarın ve içindeki `00-Anno1800-Turkce-Yama` klasörünü `Documents\\Anno 1800\\mods` klasörüne kopyalayın (klasör yoksa oluşturun).",
+    "Oyunu başlatın ve **Mod Yöneticisi** / **Modlar** menüsünde **Anno 1800 Türkçe Yama** modunun etkin olduğundan emin olun.",
+    "**Ayarlar > Oyun > Metin Dili** seçeneğinden **English** (listede \"Türkçe (English)\" olarak görünür) dilini seçin ve oyunu yeniden başlatın."
+  ],
+  "changelog": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-20",
+      "notes": [
+        "Arayüz, ayarlar, öğretici, ipucu, eşya/yapı açıklamaları, görev ve diyalog metinleri (tüm DLC içerikleri dahil) Türkçeleştirildi.",
+        "Köşeli parantez etiketleri, süslü parantez/printf yer tutucuları ve XML etiketleri otomatik doğrulamayla korundu."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-20"
+}
